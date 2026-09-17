@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Page</title>
+</head>
+<body>
+    <h1>Checkout</h1>
+    <section>
+        <h2>Your Cart</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdksM1DNb8276IrYvD_KbKGNqKYCbh3Mh02-I6wSf0Bg&s=10" alt="the back iphone air in different colors">
+    </section>
+    <section>
+        <h2>Payment Information</h2>
+        <form>
+            <label for="card-name">
+                Name: 
+                <span aria-hidden="true">*</span> 
+            </label>
+            <input type="text" id="card-name" name="card-name" required >
+            <label for="card-number">
+                Number: 
+                <span aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="card-number" name="card-number" required aria-describedby="card-number-help">
+            <p id="card-number-help">Please enter your 16-digit card number without spaces or dashes.</p>
+        </form>
+    </section>
+</body>
+</html>
