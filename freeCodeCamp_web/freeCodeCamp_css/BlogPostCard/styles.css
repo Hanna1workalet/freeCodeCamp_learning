@@ -1,0 +1,37 @@
+body {
+    background-color: antiquewhite;
+}
+
+.blog-post-card {
+    background-color: #ffffff;
+    width: 500px;
+    text-align: center;
+    border-radius:  1%;
+}
+
+.post-img {
+    background-position: contain;
+    border-bottom: 2px solid burlywood;
+    width: 100%;
+}
+
+.post-title, .post-excerpt {
+    color: #B36200;
+    margin: 1px;
+}
+
+.read-more {
+    color: #004731;
+    background-color: #e9cfcf;
+    margin: 1px;
+    padding: 1px;
+    border-radius: 1%;
+    display: inline-block;
+}
+.read-more:hover {
+    background-color: #fcdbaa;
+}
+
+.post-content {
+    padding: 1px;
+}
