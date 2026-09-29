@@ -1,0 +1,24 @@
+input:focus, textarea:focus {
+    border-color: blueviolet;
+    outline: none;
+}
+input:invalid, select:invalid, textarea:invalid {
+    border-color: red;
+}
+input:valid, select:valid, textarea:valid {
+    border-color: green;
+}
+button:hover {
+    background-color: bisque;
+}
+.radio-group input[type="radio"]:checked {
+    border-color: tomato;
+    background-color: rgb(50, 0, 0);
+    box-shadow: 2px 2px 15px 5px rgb(225, 0, 0) inset;
+}
+input[type="radio"]:checked + label {
+    color: blueviolet;
+}
+input:first-of-type {
+    border-radius: 2px;
+}
