@@ -1,0 +1,35 @@
+body {
+    background-color: #f4f4f4;
+    margin: 25%;
+}
+
+.color-box {
+    width: 90px;
+    min-width: 15px;
+    height: 90px;
+    min-height: 15px;
+    display:inline-flex;
+    margin: 2%;
+    border-radius: 20%;
+
+}
+
+.color1 {
+    background-color: #0f6092;
+}
+
+.color2 {
+    background-color: rgb(90, 123, 57);
+}
+
+.color3 {
+    background-color: fuchsia;
+}
+
+.color4 {
+    background-color: hsl(260, 70%, 40%);
+}
+
+.color5 {
+    background-color: #f6f472;
+}
