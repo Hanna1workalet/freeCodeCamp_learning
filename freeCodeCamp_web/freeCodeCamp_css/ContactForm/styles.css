@@ -1,0 +1,30 @@
+.form-container {
+    background-color: #f8dab5;
+    border-radius: 5px;
+    padding: 15%;
+    width: 50vw;
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+}
+
+label {
+    margin: 20%;
+    color: #744001;
+}
+
+input, textarea {
+    width: 80%;
+    padding: 2%;
+    margin-bottom: 10px;
+    border-radius: 20px;
+}
+
+button {
+    background-color: #e4830cf0;
+    font-size: 2em;
+}
+
+button:hover {
+    background-color: #e4830c37;
+}
