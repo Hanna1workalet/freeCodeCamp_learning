@@ -58,6 +58,7 @@ console.log("Second story: " + secondStory);
 */
 
 // Fortune Teller
+/*
 const fortune1 = "Your cat will look very cuddly today.";
 const fortune2 = "The weather will be nice tomorrow.";
 const fortune3 = "Be cautious of your new neighbors.";
@@ -80,3 +81,21 @@ if (randomNumber === 1) {
 };
 
 console.log(selectedFortune);
+*/
+// Boolean check function
+// function booWho(arg){
+//     if (arg === true || arg === false){
+//         return true
+//     }else {
+//         return false
+//     }
+// }
+// Buil email masker
+function maskEmail(email){
+    let domain = email.slice(email.indexOf("@") - 1);
+    let result = email.replace(email.slice(1), "*".repeat(email.length - domain.length - 1));
+    result += domain;
+    return result;
+}
+const email = "apple.pie@example.com";
+console.log(maskEmail(email)); 
