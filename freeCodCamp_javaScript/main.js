@@ -83,14 +83,17 @@ if (randomNumber === 1) {
 console.log(selectedFortune);
 */
 // Boolean check function
-// function booWho(arg){
-//     if (arg === true || arg === false){
-//         return true
-//     }else {
-//         return false
-//     }
-// }
-// Buil email masker
+/*
+function booWho(arg){
+    if (arg === true || arg === false){
+        return true
+    }else {
+        return false
+    }
+}
+*/
+// Build email masker
+/*
 function maskEmail(email){
     let domain = email.slice(email.indexOf("@") - 1);
     let result = email.replace(email.slice(1), "*".repeat(email.length - domain.length - 1));
@@ -99,3 +102,65 @@ function maskEmail(email){
 }
 const email = "apple.pie@example.com";
 console.log(maskEmail(email)); 
+*/
+
+// Build a Celsius to Fahrenheit Converter
+/*
+function convertCtof(num){
+    return (num*9/5) + 32;
+}
+console.log(convertCtof(0));
+*/
+
+// build a card counting assistant
+/*
+let count = 0;
+function cardCounter(card) {
+    if (card > 2 && card < 10) {
+        Number(card);
+    if (card < 7) {
+        count++;
+    }
+    } else {
+        String(card);
+    if (card === "J" || card === "Q" || card === "K" || card === "A") {
+        count--;
+    } else if (card === 10) {
+        count--;
+    }
+    }
+    if (count > 0) {
+        return `${count} Bet`;
+    } else {
+        return `${count} Hold`;
+    }
+}
+// another way
+console.log(cardCounter(3));
+
+let count = 0;
+function cardCounter(card) {
+    if (card >= 2 && card < 10) {
+        card = Number(card);
+        if (card < 7) {
+            count++;
+    }
+    } else {
+        if (card === "J" || card === "Q" || card === "K" || card === "A") {
+            count--;
+        } else if (card === 10) {
+            count--;
+        }
+        card = String(card);
+    }
+    if (count > 0) {
+        return `${count} Bet`;
+    } else {
+        return `${count} Hold`;
+    }
+}
+
+console.log(cardCounter(6));
+*/
+
+
