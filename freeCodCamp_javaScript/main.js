@@ -163,4 +163,29 @@ function cardCounter(card) {
 console.log(cardCounter(6));
 */
 
+// Build a leap year calculator
+/*
+function isLeapYear(year){
+    if (year % 4 === 0 && year % 100 !== 0) {
+        return `${year} is a leap year`;
+    }else if (year % 4 === 0 && year % 100 === 0 && year % 400 === 0) {
+        return `${year} is a leap year.`;
+    } else {
+        return `${year} is not a leap year.`;
+    }
+}
+let year = 2024;
+let result = isLeapYear(year);
+console.log(result);
+*/
 
+// Implement the Truncate a string algorithm
+
+function truncateString(str, num){
+    if (str.length > num){
+        str = str.slice(0, num);
+        str += "...";
+    }
+    return str.trim();
+}
+console.log(truncateString("A-tisket a-tasket A green and yellow basket", 8));2
