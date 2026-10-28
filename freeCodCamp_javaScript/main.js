@@ -180,7 +180,7 @@ console.log(result);
 */
 
 // Implement the Truncate a string algorithm
-
+/*
 function truncateString(str, num){
     if (str.length > num){
         str = str.slice(0, num);
@@ -188,4 +188,85 @@ function truncateString(str, num){
     }
     return str.trim();
 }
-console.log(truncateString("A-tisket a-tasket A green and yellow basket", 8));2
+console.log(truncateString("A-tisket a-tasket A green and yellow basket", 8));
+*/
+
+// Confirm the Ending Tool
+/*
+function confirmEnding(str1, str2){
+    if (str1.slice(-str2.length) === str2){
+        return true;
+    }else {
+        return false;
+    }
+}
+
+console.log(confirmEnding("Bastian", "n"));
+*/
+
+//Build a Lunch Picker Program
+/*
+const lunches = [];
+function addLunchToEnd(arr, str) {
+  arr.push(str);
+  console.log(`${str} added to the end of the lunch menu.`);
+  return arr;
+}
+function addLunchToStart(arr, str) {
+  arr.unshift(str);
+  console.log(`${str} added to the start of the lunch menu.`);
+  return arr;
+}
+function removeLastLunch(arr) {
+  if (arr.length === 0) {
+    console.log("No lunches to remove.");
+  }
+  const lastItem = arr.pop();
+  console.log(`${lastItem} removed from the end of the lunch menu.`);
+  return arr;
+}
+function removeFirstLunch(arr) {
+  if (arr.length === 0) {
+    console.log("No lunches to remove.");
+  }
+  const firstItem = arr.shift();
+  console.log(`${firstItem} removed from the start of the lunch menu.`);
+  return arr;
+}
+function getRandomLunch(arr) {
+  if (arr.length === 0) {
+    console.log("No lunches available.");
+  }else{
+  const randomItem = arr[Math.floor(Math.random() * arr.length)];
+  console.log(`Randomly selected lunch: ${randomItem}`);
+  }
+}
+function showLunchMenu(arr) {
+  if (arr.length !== 0) {
+    console.log(`Menu items: ${arr.join(", ")}`);
+  } else {
+    console.log("The menu is empty.");
+  }
+}
+showLunchMenu(["Greens", "Corns", "Beans"]);
+*/
+
+//build a golf score translator
+function golfScore(par, strokes){
+    if (strokes === 1) {
+      return "Hole-in-one!";
+    } else if (strokes === par - 2) {
+      return "Eagle";
+    } else if (strokes === par - 1) {
+      return "Birdie";
+    } else if (strokes === par) {
+      return "Par";
+    } else if (strokes === par + 1) {
+      return "Bogey";
+    } else if (strokes === par + 2) {
+      return "Double Bogey";
+    } else if (strokes >= par + 2) {
+      return "Go Home!";
+    }  
+}
+console.log(golfScore(4, 8));
