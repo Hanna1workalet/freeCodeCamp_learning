@@ -551,6 +551,7 @@ console.log(getWordCount("When are you gonna start learning to code?"));
 */
 
 //build Longets word finder app
+/*
 function findLongestWordLength(str){
   const strArrey = str.split(" ");
   let max = 0;
@@ -563,3 +564,27 @@ function findLongestWordLength(str){
 }
 console.log(
   findLongestWordLength("The quick brown fox jumped over the lazy dog"));
+*/
+//mutations algorithm
+/*
+function mutation(arr){
+  for (const char of arr[1].toLowerCase()){
+    if (!arr[0].toLowerCase().includes(char)){
+      return false
+    }
+  }
+  return true
+}
+console.log(mutation(["hello", "Hello"]));
+*/
+//missing letter detector
+function fearNotLetter(str){
+  let alph = "abcdefghijklmnopqrstuvwxyz";
+  const ind = alph.indexOf(str[0]);
+  for (const char of alph.slice(ind)){
+    if (!str.includes(char)){
+      return char
+    }
+  }
+}
+console.log(fearNotLetter("abce"));
