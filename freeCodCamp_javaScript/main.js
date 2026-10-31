@@ -410,6 +410,7 @@ recipe3.totalIngredients = getTotalIngredients(recipe3.ingredients);
 recipe3.difficultyLevel = getDifficultyLevel(recipe3.cookingTime);
 */
 // Quiz Game
+/*
 const obj1 = {
   category: "trivia",
   question: "the biggest continuent?",
@@ -448,3 +449,20 @@ function getRandomComputerChoice(choices){
   return choices[Math.random() * 3]
 }
 function getResults(question, )
+*/
+
+//FActorial calculator
+const num = 5;
+function factorialCalculator(num){
+  let result = 1;
+  count = 0;
+  while (count < num){
+    count += 1;
+    result *= count;
+  }
+  return result
+}
+
+const factorial = factorialCalculator(num);
+const resultMsg = `Factorial of ${num} is ${factorial}`;
+console.log(resultMsg)
