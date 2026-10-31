@@ -451,7 +451,8 @@ function getRandomComputerChoice(choices){
 function getResults(question, )
 */
 
-//FActorial calculator
+//Factorial calculator
+/*
 const num = 5;
 function factorialCalculator(num){
   let result = 1;
@@ -466,3 +467,20 @@ function factorialCalculator(num){
 const factorial = factorialCalculator(num);
 const resultMsg = `Factorial of ${num} is ${factorial}`;
 console.log(resultMsg)
+*/
+//build a string repeating function
+function repeatStringNumTimes(str, num){
+  let result = "";
+  if (num <= 0){
+    return "";
+  }
+  else{
+    let count = 0;
+    while (num > count){
+      count += 1;
+      result += str;
+    }
+  }
+  return result;
+}
+console.log(repeatStringNumTimes("*", 3));
