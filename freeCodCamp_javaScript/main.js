@@ -252,6 +252,7 @@ showLunchMenu(["Greens", "Corns", "Beans"]);
 */
 
 //build a golf score translator
+/*
 function golfScore(par, strokes){
     if (strokes === 1) {
       return "Hole-in-one!";
@@ -270,3 +271,180 @@ function golfScore(par, strokes){
     }  
 }
 console.log(golfScore(4, 8));
+*/
+//Build cargo manifest validator
+/*
+const manifest = {
+  containerId : 4,
+  destination : "hawassa".trim(),
+  weight : 70,
+  unit : "lb",
+  hazmat : false
+}
+
+function normalizeUnit(manifest){
+  const normalizedManifest = {
+    containerId : manifest.containerId,
+    destination : manifest.destination,
+    weight: manifest.unit === "lb"
+      ? manifest.weight * 0.45
+      : manifest.weight,
+    unit: "kg",
+    hazmat : manifest.hazmat,
+  };
+  return normalizedManifest;
+}
+
+function validateManifest(manifest){
+  let validatedManifest = {};
+  if (manifest.containerId === null){
+    validatedManifest.containerId = "Missing";
+  }else if (typeof(manifest.containerId) !== "Number"){
+    validatedManifest.containerId = "Invalid"
+  }else if (manifest.destination === null){
+    validatedManifest.destination = "Missing";
+  }else if (typeof(manifest.destination) !== "String"){
+    validatedManifest.destination = "Invalid";
+  }else if (manifest.weight === null){
+    validatedManifest.weight = "Missing";
+  }else if (typeof(manifest.weight) !== "Number"){
+    validatedManifest.weight = "Invalid";
+  }else if (manifest.unit === null){
+    validatedManifest.unit = "Missing";
+  }else if (typeof(manifest.unit) !== "String"){
+    validatedManifest.unit = "Invalid";
+  }else if (manifest.hazmat === null){
+    validatedManifest.hazmat = "Missing";
+  }else if (typeof(manifest.hazmat) !== "Boolean"){
+    validatedManifest.hazmat = "Invalid";
+  }
+}
+  return validatedManifest;
+}
+
+function processManifest(manifest){
+  if Object.keys(validatedManifest).length === 0{
+    console.log(`Validation success: ${manifest.containerId}`);
+    console.log(`Total weight: ${normalizeUnit(manifest)} kg.`);
+  }else{
+    console.log(`Validation error: ${manifest.containerId}`);
+    console.log(manifest.validateManifest());
+  }
+}
+*/
+// recipes
+/*
+const recipes = [];
+
+const recipe1 = {
+  name: "Spaghetti Carbonara",
+  ingredients: ["spaghetti", "Parmesan cheese", "pancetta", "black pepper"],
+  cookingTime: 22,
+  totalIngredients: null,
+  difficultyLevel: "",
+};
+
+const recipe2 = {
+  name: "Chicken Curry",
+  ingredients: [
+    "chicken breast",
+    "coconut milk",
+    "curry powder",
+    "onion",
+    "garlic",
+  ],
+  cookingTime: 42,
+  totalIngredients: null,
+  difficultyLevel: "",
+};
+
+const recipe3 = {
+  name: "Vegetable Stir Fry",
+  ingredients: ["broccoli", "carrot", "bell pepper"],
+  cookingTime: 15,
+  totalIngredients: null,
+  difficultyLevel: "",
+};
+
+recipes.push(recipe1, recipe2, recipe3);
+
+function getTotalIngredients(ingredients) {
+  return ingredients.length;
+}
+
+function getDifficultyLevel(cookingTime) {
+  if (cookingTime <= 30) {
+    return "easy";
+  } else if (cookingTime <= 60) {
+    return "medium";
+  } else {
+    return "hard";
+  }
+}
+
+const recipe1TotalIngredients = getTotalIngredients(recipe1.ingredients);
+console.log(recipe1TotalIngredients);
+
+const recipe1DifficultyLevel = getDifficultyLevel(recipe1.cookingTime);
+console.log(recipe1DifficultyLevel);
+
+recipe1.totalIngredients = getTotalIngredients(recipe1.ingredients);
+recipe1.difficultyLevel = getDifficultyLevel(recipe1.cookingTime);
+
+const recipe2TotalIngredients = getTotalIngredients(recipe2.ingredients);
+console.log(recipe2TotalIngredients);
+
+const recipe2DifficultyLevel = getDifficultyLevel(recipe2.cookingTime);
+console.log(recipe2DifficultyLevel);
+
+recipe2.totalIngredients = getTotalIngredients(recipe2.ingredients);
+recipe2.difficultyLevel = getDifficultyLevel(recipe2.cookingTime);
+
+const recipe3TotalIngredients = getTotalIngredients(recipe3.ingredients);
+console.log(recipe3TotalIngredients);
+
+const recipe3DifficultyLevel = getDifficultyLevel(recipe3.cookingTime);
+console.log(recipe3DifficultyLevel);
+
+recipe3.totalIngredients = getTotalIngredients(recipe3.ingredients);
+recipe3.difficultyLevel = getDifficultyLevel(recipe3.cookingTime);
+*/
+// Quiz Game
+const obj1 = {
+  category: "trivia",
+  question: "the biggest continuent?",
+  choices: ["idk", "idk", "idk"], 
+  answer: "idk"
+}
+const obj2 = {
+  category: "trivia",
+  question: "the biggest continuent?",
+  choices: ["idk", "idk", "idk"],
+  answer: "idk",
+};
+const obj3 = {
+  category: "trivia",
+  question: "the biggest continuent?",
+  choices: ["idk", "idk", "idk"],
+  answer: "idk",
+};
+const obj4 = {
+  category: "trivia",
+  question: "the biggest continuent?",
+  choices: ["idk", "idk", "idk"],
+  answer: "idk",
+};
+const obj5 = {
+  category: "trivia",
+  question: "the biggest continuent?",
+  choices: ["idk", "idk", "idk"],
+  answer: "idk",
+};
+const questions = [obj1, obj2, obj3, obj4, obj5]
+function getRandomQuestion(questions){
+  return questions[Math.random() * 5]
+}
+function getRandomComputerChoice(choices){
+  return choices[Math.random() * 3]
+}
+function getResults(question, )
