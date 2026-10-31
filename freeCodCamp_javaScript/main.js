@@ -469,6 +469,7 @@ const resultMsg = `Factorial of ${num} is ${factorial}`;
 console.log(resultMsg)
 */
 //build a string repeating function
+/*
 function repeatStringNumTimes(str, num){
   let result = "";
   if (num <= 0){
@@ -484,3 +485,81 @@ function repeatStringNumTimes(str, num){
   return result;
 }
 console.log(repeatStringNumTimes("*", 3));
+*/
+/*
+function getVowelCount(sentence) {
+  let count = 0;
+  const vawels = "AEIOUaeiou";
+  for (const i of sentence) {
+    if (vawels.includes(i)) {
+      count += 1;
+    }
+  }
+  return count;
+}
+console.log(getVowelCount("Apples are tasty fruits"));
+*/
+/*
+function getConsonantCount(sentence) {
+  const vowels = "aeiou";
+  let count = 0;
+
+  for (const char of sentence.toLowerCase()) {
+    if (
+      !vowels.includes(char) &&
+      char !== " " &&
+      char !== "," &&
+      char !== "!"
+    ) {
+      count++;
+      console.log(char);
+    }
+  }
+  return count;
+}
+console.log(getConsonantCount("Hello, World!"));
+*/
+/*
+function getPunctuationCount(sentence) {
+  const letters = "aeioubcdfghjklmnpqrstvwxyz";
+  let count = 0;
+
+  for (const char of sentence.toLowerCase()) {
+    if (!letters.includes(char) && char !== " ") {
+      count++;
+    }
+  }
+  return count;
+}
+console.log(getPunctuationCount("What's going on here?"));
+*/
+/*
+function getWordCount(sentence) {
+  let count = 0;
+
+  for (const char of sentence.toLowerCase()) {
+    if (char === " ") {
+      count++;
+    }
+  }
+  if (count > 0){
+    count++;
+  }
+  return count;
+}
+console.log(getWordCount("When are you gonna start learning to code?"));
+*/
+
+//build Longets word finder app
+function findLongestWordLength(str){
+  const strArrey = str.split(" ");
+  let max = 0;
+  for (const word of strArrey){
+    if (word.length > max){
+      max = word.length;
+    }
+  }
+  return max
+}
+console.log(
+  findLongestWordLength("The quick brown fox jumped over the lazy dog"));
