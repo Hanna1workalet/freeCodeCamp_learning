@@ -578,6 +578,7 @@ function mutation(arr){
 console.log(mutation(["hello", "Hello"]));
 */
 //missing letter detector
+/*
 function fearNotLetter(str){
   let alph = "abcdefghijklmnopqrstuvwxyz";
   const ind = alph.indexOf(str[0]);
@@ -588,3 +589,56 @@ function fearNotLetter(str){
   }
 }
 console.log(fearNotLetter("abce"));
+*/
+//profile lookup
+let contacts = [
+  {
+    firstName: "Akira",
+    lastName: "Laine",
+    number: "0543236543",
+    likes: ["Pizza", "Coding", "Brownie Points"],
+  },
+  {
+    firstName: "Harry",
+    lastName: "Potter",
+    number: "0994372684",
+    likes: ["Hogwarts", "Magic", "Hagrid"],
+  },
+  {
+    firstName: "Sherlock",
+    lastName: "Holmes",
+    number: "0487345643",
+    likes: ["Intriguing Cases", "Violin"],
+  },
+  {
+    firstName: "Kristian",
+    lastName: "Vos",
+    number: "unknown",
+    likes: ["JavaScript", "Gaming", "Foxes"],
+  },
+];
+function lookUpProfile(name, property){
+  for (const contact of contacts){
+    if (name === contact.firstName){
+      if (property in contact) {
+        return contact[property];
+      }
+      else {
+        return "No such property"
+      }
+    }
+  }
+  return "No such contact";
+}
+function sortByPriorityDescending(crew){
+  for (let i = 0; i < crew.length - 1; i++){
+    for (let j = i + 1; j < crew.length - 1; j++ ){
+      if (crew[i] < crew[j]){
+        const temp = crew[j];
+        crew[j] = crew[i];
+        crew[i] = temp;
+      }
+    }
+  }
+}
+console.log(sortByPriorityDescending("Kristian", "lastName"));
