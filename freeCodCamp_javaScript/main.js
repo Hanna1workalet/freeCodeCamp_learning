@@ -750,6 +750,7 @@ for (let i = 0; i < EVAChunks.length; i++) {
 }
 */
 //chunky monkey algorithm
+/*
 function chunkArrayInGroups(arr, num){
   res = []
   for (let i = 0; i < arr.length; i += num){
@@ -758,3 +759,118 @@ function chunkArrayInGroups(arr, num){
   return res
 }
 console.log(chunkArrayInGroups([0, 1, 2, 3, 4, 5, 6], 3));
+*/
+//device loan ledger
+const equipmentLedger = {
+  "1": { type: "PC", status: "CheckedOut", borrower: { name: "John Smith", email: "john@acme.org" }, dueDate: "11/30/2025" },
+  "2": { type: "Laptop", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" },
+  "3": { type: "Laptop", status: "CheckedOut", borrower: { name: "Jane Doe", email: "jane@acme.org" }, dueDate: "10/31/2025" },
+  "4": { type: "iPad", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" }
+};function checkoutDevice(ledger, assetTag, borrower) {
+  if (!ledger[assetTag]) {
+    return {
+      ledger: ledger,
+      message: `${assetTag} not found.`,
+    };
+  }
+
+  if (ledger[assetTag].status === "CheckedOut") {
+    return {
+      ledger: ledger,
+      message: `${assetTag} is already checked out.`,
+    };
+  }
+
+  const clonedLedger = loadLedger(serializeLedger(ledger));
+  const device = clonedLedger[assetTag];
+
+  device.borrower.name = borrower.name;
+  device.borrower.email = borrower.email;
+  device.status = "CheckedOut";
+
+  return {
+    ledger: clonedLedger,
+    message: `${assetTag} borrowed by ${borrower.name}.`,
+  };
+}
+
+function checkinDevice(ledger, assetTag) {
+  if (!ledger[assetTag]) {
+    return {
+      ledger: ledger,
+      message: `${assetTag} not found.`,
+    };
+  }
+
+  const clonedLedger = loadLedger(serializeLedger(ledger));
+  const device = clonedLedger[assetTag];
+
+  device.borrower.name = "";
+  device.borrower.email = "";
+  device.dueDate = "";
+  device.status = "CheckedIn";
+
+  return {
+    ledger: clonedLedger,
+    message: `${assetTag} is checked in.`,
+  };
+}
+
+function listOverdueDevices(ledger, today) {
+  const overdueDevices = [];
+
+  const todayParts = today.split("/");
+  const todayMonth = Number(todayParts[0]);
+  const todayDay = Number(todayParts[1]);
+  const todayYear = Number(todayParts[2]);
+
+  const todayNumber = todayYear * 10000 + todayMonth * 100 + todayDay;
+
+  for (const assetTag in ledger) {
+    const device = ledger[assetTag];
+
+    ```
+if (device.status === "CheckedOut") {
+  const dueDateParts = device.dueDate.split("/");
+
+  const dueMonth = Number(dueDateParts[0]);
+  const dueDay = Number(dueDateParts[1]);
+  const dueYear = Number(dueDateParts[2]);
+
+  const dueDateNumber = dueYear * 10000 + dueMonth * 100 + dueDay;
+
+  if (dueDateNumber < todayNumber) {
+    overdueDevices.push(device);
+  }
+}
+```;
+  }
+
+  overdueDevices.sort(function (a, b) {
+    const firstDateParts = a.dueDate.split("/");
+    const firstDate =
+      Number(firstDateParts[2]) * 10000 +
+      Number(firstDateParts[0]) * 100 +
+      Number(firstDateParts[1]);
+
+    ```
+const secondDateParts = b.dueDate.split("/");
+const secondDate = Number(secondDateParts[2]) * 10000 +
+                   Number(secondDateParts[0]) * 100 +
+                   Number(secondDateParts[1]);
+
+return firstDate - secondDate;
+```;
+  });
+
+  return overdueDevices;
+}
+
+function serializeLedger(ledger) {
+  return JSON.stringify(ledger);
+}
+
+function loadLedger(ledger) {
+  return JSON.parse(ledger);
+}
+
