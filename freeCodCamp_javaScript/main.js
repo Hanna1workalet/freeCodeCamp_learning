@@ -1,3 +1,4 @@
+"use strict";
 // JS Trivia Bot
 
 /*console.log("Hello! I'm your coding fun fact guide!");
@@ -761,6 +762,7 @@ function chunkArrayInGroups(arr, num){
 console.log(chunkArrayInGroups([0, 1, 2, 3, 4, 5, 6], 3));
 */
 //device loan ledger
+/*
 const equipmentLedger = {
   "1": { type: "PC", status: "CheckedOut", borrower: { name: "John Smith", email: "john@acme.org" }, dueDate: "11/30/2025" },
   "2": { type: "Laptop", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" },
@@ -873,4 +875,147 @@ function serializeLedger(ledger) {
 function loadLedger(ledger) {
   return JSON.parse(ledger);
 }
+*/
+// heritage library catalog
+/*
+const rawCatalogCards = [
+  "From a Buick 8 | King, Stephen | 2002 | Shelf K7",
+  "The Shining | King, Stephen | 1977 | Shelf K1",
+  "The Stand | King, Stephen | 1978 | Shelf K2",
+  "It | King, Stephen | 1986 | Shelf K3",
+  "Misery | King, Stephen | 1987 | Shelf K4",
+  "Do Androids Dream of Electric Sheep? | Dick, Philip K. | 1968 | Shelf D5",
+  "I, Robot | Asimov, Isaac | 1950 | Shelf A8",
+  "Foundation | Asimov, Isaac | 1951 | Shelf A9",
+  "Dune | Herbert, Frank | 1965 | Shelf H3",
+  "Neuromancer | Gibson, William | 1984 | Shelf G8",
+  "Snow Crash | Stephenson, Neal | 1992 | Shelf S6",
+  "The Martian | Weir, Andy | 2011 | Shelf W5",
+  "Ender's Game | Card, Orson Scott | 1985 | Shelf C2",
+  "The Hitchhiker's Guide to the Galaxy | Adams, Douglas | 1979 | Shelf A1",
+  "Ready Player One | Cline, Ernest | 2011 | Shelf C7",
+  "The Dark Tower: The Gunslinger | King, Stephen | 1982 | Shelf K5",
+  // edge cases: missing data
+  "Unknown Title |  | 1975 | Shelf X1",
+  "Mysterious Manuscript | Unknown Author |  | Shelf Z9",
+  "Ancient Scroll | Anonymous | 850 | ",
+];
+
+function parseCard(rawString) {
+  const parts = rawString.split("|");
+  const trimmedParts = [];
+  for (let i = 0; i < parts.length; i++) {
+    trimmedParts.push(parts[i].trim());
+  }
+  const title = trimmedParts[0];
+  const author = trimmedParts[1];
+  const year = trimmedParts[2];
+  const location = trimmedParts[3];
+  return {
+    title: title || "Unknown",
+    author: author || "Unknown",
+    year: year ? parseInt(year) : "Unknown",
+    location: location || "Unknown",
+  };
+}
+
+function parseCatalog(rawCards) {
+  const catalog = [];
+  for (let i = 0; i < rawCards.length; i++) {
+    catalog.push(parseCard(rawCards[i]));
+  }
+  return catalog;
+}
+
+const catalog = parseCatalog(rawCatalogCards);
+console.log(catalog);
+
+function findByAuthor(catalog, author) {
+  const searchTerm = author.toLowerCase();
+  const results = [];
+  for (const i in catalog) {
+    if (i[author].toLowerCase().includes(searchTerm)) {
+      results.push(i);
+    }
+  }
+  return results;
+}
+console.log(findByAuthor(catalog, "King"))
+*/
+//smart pantry resotoker
+const pantry = [
+  {
+    sku: "A10",
+    name: "Tomatoes",
+    qty: 4,
+    expires: "2027-01-01",
+    zone: "fridge",
+  },
+  {
+    sku: "D43",
+    name: "Pineapples",
+    qty: 2,
+    expires: "2020-01-01",
+    zone: "general",
+  },
+];
+
+const rawData = [
+  "A10|Tomatoes|5|2027-01-01",
+  "B21|Bananas|10|2027-01-01",
+  "C32|Eggs|3|2027-01-01|fridge",
+  "C32|Eggs|3|2027-01-01",
+  "D43|Pineapples|0|2027-01-01",
+  "E54|Peppers|-1|2027-01-01|fridge",
+];
+function parseShipment(rawData){
+  const parsed = [];
+  for (let item of rawData) {
+    const [sku, name, qty, expires, zone] = item.split("|");
+    if (parsed.some(item => item.sku === sku)) {
+      continue;
+    }
+    parsed.push({
+      sku,
+      name,
+      qty: Number(qty),
+      expires,
+      zone: zone || "general",
+    });
+  }
+  return parsed;
+}
+
+
+function planRestock(pantry, shipment){
+  let actions = [];
+  for (const item of shipment){
+    if (item.qty <= 0){
+      actions.push({type: "discard", item });
+    }
+    else if(pantry.some(p => p.sku === item.sku)){
+      actions.push({type: "restock", item});
+    }
+    else{
+      actions.push({type: "donate", item});
+    }
+  }
+  return actions;
+}
+
+function groupByZone(actions){
+  const group = {}
+  for (const action of actions){
+    if (!Object.hasOwn(group, action.item.zone)){
+      group[action.item.zone] = [];
+    }
+    group[action.item.zone].push(action);
+  }
+  return group;
+}
+
+function clonePantry(pantry){
+  return JSON.parse(JSON.stringify(pantry))
+}
+console.log(groupByZone(planRestock(clonePantry(pantry), parseShipment(rawData))));
 
