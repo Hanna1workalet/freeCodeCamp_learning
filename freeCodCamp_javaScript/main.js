@@ -1100,6 +1100,7 @@ function simulateFestival(gates, timeBlock) {
 console.log(simulateFestival(nightGates, "night"))
 */
 // traffic light sequencer
+/*
 const config1 = {
   fault: false,
   phases: [
@@ -1164,3 +1165,60 @@ function generateTimeline(config, cycles){
   return elapsed
 }
 console.log(generateTimeline(config2, 2));
+*/
+//proofreading tool
+function isPlindrome(word){
+  word = word.toLowerCase();
+  for (let i=0; i<word.length/2; i++){
+    const j = word.length - 1 - i;
+      if (word[i]!==word[j]){
+        return false;
+      }
+    }
+  return true;
+}
+function findPalindromeBreaks(words){
+  let palindroms = [];
+  for (let i=0; i<words.length; i++){
+    if (!isPlindrome(words[i])){
+      palindroms.push(i);
+    }
+  }
+  return palindroms;
+}
+function findRepeatedPhrases(words, phraseLength) {
+  if (phraseLength >= words.length) {
+    return [];
+  }
+
+  const seen = new Map(); // phrase -> [start indices]
+
+  for (let i = 0; i <= words.length - phraseLength; i++) {
+    const phrase = words.slice(i, i + phraseLength).join(" ");
+    if (!seen.has(phrase)) {
+      seen.set(phrase, []);
+    }
+    seen.get(phrase).push(i);
+  }
+
+  const result = [];
+  for (const indices of seen.values()) {
+    if (indices.length > 1) {
+      result.push(...indices);
+    }
+  }
+
+  return result.sort((a, b) => a - b);
+}
+function analyzeTexts(texts, phraseLength){
+  let analyzed = []
+  for (const words of texts){
+    analyzed.push({
+      repeatedPhrases: findRepeatedPhrases(words, phraseLength),
+      palindromeBreaks: findPalindromeBreaks(words, phraseLength)
+    });
+  }
+  return analyzed
+}
+
+
