@@ -943,6 +943,7 @@ function findByAuthor(catalog, author) {
 console.log(findByAuthor(catalog, "King"))
 */
 //smart pantry resotoker
+/*
 const pantry = [
   {
     sku: "A10",
@@ -1018,4 +1019,148 @@ function clonePantry(pantry){
   return JSON.parse(JSON.stringify(pantry))
 }
 console.log(groupByZone(planRestock(clonePantry(pantry), parseShipment(rawData))));
+*/
+//fastival flow croed simulater
+/*
+const morningGates = [
+  { id: "North", capacity: 5, queue: [3, 6, 2, 4] },
+  { id: "East", capacity: 3, queue: [2, 4, 3, 5] },
+  { id: "South", capacity: 4, queue: [1, 2, 3, 1] },
+  { id: "West", capacity: 2, queue: [4, 1, 2, 3] },
+];
 
+const nightGates = [
+  { id: "North", capacity: 4, queue: [6, 2, 5, 1] },
+  { id: "East", capacity: 2, queue: [3, 3, 4, 2] },
+  { id: "South", capacity: 5, queue: [2, 1, 2, 3] },
+  { id: "West", capacity: 3, queue: [5, 2, 1, 4] },
+];
+
+function initializeThroughput(gates) {
+  const summary = {};
+  for (const gate of gates) {
+    summary[gate.id] = 0;
+  }
+  return summary;
+}
+
+function processGateFlow(gate, tickIndex) {
+  let currentTickQueue = gate.queue[tickIndex];
+  let processed = 0;
+  while (currentTickQueue > 0 && processed < gate.capacity) {
+    currentTickQueue--;
+    processed++;
+  }
+  return {
+    processed: processed,
+    overflow: currentTickQueue,
+  };
+}
+
+function rerouteOverflow(gates, currentGate, tickIndex, overflowAmount) {
+  const currentIndex = gates.indexOf(currentGate);
+  const nextGateIndex = (currentIndex + 1) % gates.length;
+  gates[nextGateIndex].queue[tickIndex] += overflowAmount;
+  console.log(
+    overflowAmount + " attendees rerouted to " + gates[nextGateIndex].id,
+  );
+}
+
+function handleGateAtTick(gates, gate, tickIndex, throughputSummary) {
+  console.log("\nProcessing " + gate.id + "...");
+  console.log(gate.queue[tickIndex] + " attendees arriving.");
+  const result = processGateFlow(gate, tickIndex);
+  throughputSummary[gate.id] += result.processed;
+  if (result.overflow > 0) {
+    console.log("Overflow of " + result.overflow + " attendees. Rerouting...");
+    rerouteOverflow(gates, gate, tickIndex, result.overflow);
+  }
+}
+
+function printSummary(summary) {
+  console.log("\nThroughput Summary");
+  for (const gateId in summary) {
+    console.log(gateId + ": " + summary[gateId] + " attendees processed");
+  }
+}
+
+function simulateFestival(gates, timeBlock) {
+  console.log("\n" + timeBlock + " Simulation");
+  const throughputSummary = initializeThroughput(gates);
+  const maxTicks = gates[0].queue.length;
+  let tickIndex = 0;
+  while (tickIndex < maxTicks) {
+    console.log("\nTick " + (tickIndex + 1));
+    for (let gate in gates) {
+      handleGateAtTick(gates, gate, tickIndex, throughputSummary);
+    }
+    tickIndex++;
+  }
+}
+console.log(simulateFestival(nightGates, "night"))
+*/
+// traffic light sequencer
+const config1 = {
+  fault: false,
+  phases: [
+    { color: "green", duration: 5 },
+    { color: "yellow", duration: 2 },
+    { color: "red", duration: 4 },
+  ],
+};
+
+const config2 = {
+  fault: false,
+  phases: [
+    { color: "red", duration: 3 },
+    { color: "yellow", duration: -2 },
+    { color: "green", duration: 6 },
+  ],
+};
+
+const config3 = {
+  fault: true,
+  phases: [
+    { color: "green", duration: 5 },
+    { color: "yellow", duration: 2 },
+    { color: "red", duration: 6 },
+  ],
+};
+
+const config4 = {
+  fault: false,
+  phases: [],
+};
+function runSequence(config, cycles) {
+  if (config.phases.length === 0){
+    console.log("No phases found");
+    return 
+  }
+  if (config.fault){
+    console.log("Faulted phase!"); 
+    return
+  }
+  while (cycles > 0){
+    for (let phase of config.phases){
+      if (phase.duration <= 0){
+        console.log("Invalid phase detected");
+        continue
+        }
+        console.log(`Switching to ${phase.color} for ${phase.duration} s`);
+    }
+    cycles -= 1;
+  }
+}
+function generateTimeline(config, cycles){
+  let total = 0;
+  let elapsed = []
+  while (cycles > 0) {
+    for (let phase of config.phases) {
+      total += phase.duration;
+      elapsed.push(total)
+    }
+    cycles -= 1;
+  }
+  return elapsed
+}
+console.log(generateTimeline(config2, 2));
