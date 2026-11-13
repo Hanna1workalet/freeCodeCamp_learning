@@ -17,7 +17,6 @@ console.log("It was fun sharing these facts with you. Goodbye! - " + botName + "
 */
 
 //Sentence Maker
-
 /*
 let adjective;
 let noun ;
@@ -57,7 +56,6 @@ verb +
 ".";
 console.log("Second story: " + secondStory);
 */
-
 // Fortune Teller
 /*
 const fortune1 = "Your cat will look very cuddly today.";
@@ -487,6 +485,7 @@ function repeatStringNumTimes(str, num){
 }
 console.log(repeatStringNumTimes("*", 3));
 */
+//build a vowel counter
 /*
 function getVowelCount(sentence) {
   let count = 0;
@@ -500,6 +499,7 @@ function getVowelCount(sentence) {
 }
 console.log(getVowelCount("Apples are tasty fruits"));
 */
+//build a consonant counter
 /*
 function getConsonantCount(sentence) {
   const vowels = "aeiou";
@@ -520,6 +520,7 @@ function getConsonantCount(sentence) {
 }
 console.log(getConsonantCount("Hello, World!"));
 */
+//build a punctuation counter
 /*
 function getPunctuationCount(sentence) {
   const letters = "aeioubcdfghjklmnpqrstvwxyz";
@@ -534,6 +535,7 @@ function getPunctuationCount(sentence) {
 }
 console.log(getPunctuationCount("What's going on here?"));
 */
+//build a word counter
 /*
 function getWordCount(sentence) {
   let count = 0;
@@ -550,7 +552,6 @@ function getWordCount(sentence) {
 }
 console.log(getWordCount("When are you gonna start learning to code?"));
 */
-
 //build Longets word finder app
 /*
 function findLongestWordLength(str){
@@ -1167,6 +1168,7 @@ function generateTimeline(config, cycles){
 console.log(generateTimeline(config2, 2));
 */
 //proofreading tool
+/*
 function isPlindrome(word){
   word = word.toLowerCase();
   for (let i=0; i<word.length/2; i++){
@@ -1220,5 +1222,540 @@ function analyzeTexts(texts, phraseLength){
   }
   return analyzed
 }
+*/
+//revers string
+/*
+function reverseString(str) {
+  let reverse = "";
+  for (let i = str.length - 1; i >=0; i--) {
+    reverse += str[i];
+  }
+  return reverse;
+}
+console.log(reverseString("hello"))
+*/
+//Largest number finder
+/*
+function largestOfAll(arrs) {
+  let large = [];
+  for (let i=0; i<arrs.length; i++){
+    function largest(arr){
+      let max = arr[0];
+      for (let j=0; j<arr.length; j++){
+        console.log(arr[j])
+        console.log(max)
+        if (arr[j] > max){
+          max = arr[j]
+        }
+      }
+      return max;
+  }
+  large.push(largest(arrs[i]));
+}
+  return large
+}
+console.log(
+  largestOfAll([
+    [13, 27, 18, 26],
+    [4, 5, 1, 3],
+    [32, 35, 37, 39],
+    [1000, 1001, 857, 1],
+  ]),
+);
+*/
+// first element finder
+/*
+function findElement(arr, func){
+  for (let element of arr){
+    if (func(element)){
+      return element
+    };
+  }
+  return
+}
+console.log(
+  findElement([], function (num) {
+    return num > 0;
+  }),
+);
+*/
+// slice and splice algorithm
+/*
+function frankenSplice(arr1, arr2, index){
+  return [...arr2.slice(0,index), ...arr1, ...arr2.slice(index)];
+}
+console.log(frankenSplice([1, 2, 3, 4], [], 0));
+*/
+// pyramid generator
+/*
+function pyramid(str, row, direction){
+  let res = "\n";
+  if (direction){
+    let col = 2*row - 1;
+    for (let i=0; i<row; i++){
+      res += " ".repeat(i) + str.repeat(col) + "\n";
+      col -= 2
+    }
+  }
+  else{
+    let col = 1
+    for(let i = row-1; i>=0; i--){
+      res += " ".repeat(i) + str.repeat(col) + "\n";
+      col += 2
+    }
+  }
+  return res
+}
+console.log(pyramid("o", 4, false));
+*/
+// gradebook app
+/*
+function getAverage(arr){
+  let sum = 0;
+  for (const grade of arr){
+    sum += grade;
+  }
+  return sum / arr.length;
+}
+function getGrade(score){
+  if (score === 100){
+    return "A+";
+  }
+  else if (score >= 90){
+    return "A";
+  }
+  else if (score >= 80){
+    return "B";
+  }
+  else if (score >= 70){
+    return "C";
+  }
+  else if (score >=60){
+    return "D";
+  }
+  else{
+    return "F";
+  }
+}
+function hasPassingGrade(score){
+  const grade = getGrade(score);
+  if (grade === "F"){
+    return false;
+  }
+  else{
+    return true;
+  }
+}
+function studentMsg(scores, stuScore){
+  if (hasPassingGrade(stuScore)){
+    return `Class average: ${getAverage(scores)}. Your grade: ${getGrade(stuScore)}. You passed the course.`;
+  }
+  else{
+    return `Class average: ${getAverage(scores)}. Your grade: ${getGrade(stuScore)}. You failed the course.`;
+  }
+}
+console.log(studentMsg([56, 23, 89, 42, 75, 11, 68, 34, 91, 19], 100));
+*/
+//Restore a Coherent Narrative from an Array of Story Fragment
+/*
+const shuffledFragments = [
+  {
+    id: 15,
+    text: "and, after a time, passed the place where the Hare was sleeping.",
+  },
+  { 
+    id: 12, 
+    text: "he lay down beside the course to take a nap" },
+  ,
+  {
+    id: 11,
+    text: "and to make the Tortoise feel very deeply how ridiculous it was for him to try a race with a Hare,",
+  },
+  { id: 7, text: "but for the fun of the thing he agreed." },
+  { id: 19, text: "The Hare now ran his swiftest," },
+  ,
+  {
+    id: 1,
+    text: "A Hare was making fun of the Tortoise one day for being so slow.",
+  },
+  { id: 14, text: "The Tortoise meanwhile kept going slowly but steadily," },
+  { id: 9, text: "marked the distance and started the runners off." },
+  ,
+  { id: 5, text: "I'll run you a race and prove it.\"" },
+  { id: 17, text: "and when at last he did wake up," },
+  { id: 2, text: '"Do you ever get anywhere?" he asked with a mocking laugh.' },
+  { id: 12, text: "he lay down beside the course to take a nap" },
+  ,
+  { id: 8, text: "So the Fox, who had consented to act as judge," },
+  { id: 20, text: "but he could not overtake the Tortoise in time." },
+  { id: 5, text: "I'll run you a race and prove it.\"" },
+  {
+    id: 6,
+    text: "The Hare was much amused at the idea of running a race with the Tortoise,",
+  },
+  ,
+  { id: 13, text: "until the Tortoise should catch up." },
+  { id: 10, text: "The Hare was soon far out of sight," },
+  { id: 12, text: "he lay down beside the course to take a nap" },
+  { id: 18, text: "the Tortoise was near the goal." },
+];
+function compactFragments(fragments) {
+  const compactedFragments = [];
+  for (const fragment of fragments){
+    if (fragment === undefined){
+      console.log(`[COMPACTED] Undefined fragment found and removed.`);
+      continue;
+    }
+    else{
+      compactedFragments.push(fragment);
+    }
+  }
+  return compactedFragments;
+}
+const compactedShuffledFragments = compactFragments(shuffledFragments);
+function sortFragments(fragments) {
+  if (fragments.length <= 1) {
+    return fragments;
+  }
+  let mid = [];
+  let right = [];
+  let left = [];
+  for (let fragment of fragments) {
+    if (fragment.id > fragments[0].id) {
+      right.push(fragment);
+    } else if (fragment.id < fragments[0].id) {
+      left.push(fragment);
+    }
+    else{
+      mid.push(fragment);
+    }
+  }
+  const sortedFragments = [
+    ...sortFragments(left), ...mid, ...sortFragments(right)]; //quick sort algorithm
+  return sortedFragments;
+}
+const sortedFragments = sortFragments(compactedShuffledFragments);
+function dedupeFragments(fragments) {
+  let dedupedFragments = [];
+  for (let i = 0; i < fragments.length; i++) {
+    if ( i > 0 && fragments[i].id === fragments[i - 1].id) {
+      console.log(`[DEDUPED] Duplicate fragment found with ID ${fragments[i].id} and removed.`);
+      continue;
+    }
+    dedupedFragments.push(fragments[i]);
+  }
+  return dedupedFragments;
+}
+const dedupedFragments = dedupeFragments(sortedFragments);
+function fillMissingFragments(fragments) {
+  const filledFragments = [];
+  let id = 1
+  for (let i = 0; i < fragments.length; i++) {
+    if (fragments[i].id != id){
+      console.log(`[FILLED] Missing fragment with ID ${id} added.`);
+      filledFragments.push({ id: id, text: "[...]" });
+      id++
+      i--
+    }
+    else{
+      filledFragments.push(fragments[i]);
+      id++;
+    }
+  }
+  return filledFragments;
+}
+const filledFragments = fillMissingFragments(dedupedFragments);
+function assembleStory(fragments) {
+  let str = "";
+  for (let i = 0; i < fragments.length; i++) {
+    if (i > 0) str += "\n";
+    str += fragments[i].text;
+  }
+  return str;
+}
+console.log(assembleStory(filledFragments));
+*/
+// Title case converter
+/*
+function titleCase(str){
+  let titleCased = str.split(" ");
+  for (let i=0; i<titleCased.length; i++){
+    titleCased[i] = titleCased[i][0].toUpperCase() + titleCased[i].slice(1).toLowerCase();
+  }
+  return titleCased.join(" ");
+}
+console.log(titleCase("I like to code"));
+*/
+// falsy remover
+/*
+function bouncer(arr){
+  return arr.filter(Boolean);
+}
+console.log(bouncer([false, null, 0, NaN, undefined, ""]));
+*/
+// inventory managment program
+/*
+let inventory = [];
+function findProductIndex(name){
+  for (let i=0; i<inventory.length; i++){
+    if (inventory[i].name === name.toLowerCase()){
+      return i;
+    }
+  }
+  return -1;
+}
+function addProduct(product){
+  product.name = product.name.toLowerCase();
+  for (let i=0; i<inventory.length; i++){
+    if (inventory[i].name === product.name){
+      inventory[i].quantity += product.quantity;
+      console.log(`${product.name} quantity updated`);
+      return;
+    }
+  }
+  inventory.push(product);
+  console.log(`${product.name} added to inventory`);
+}
+function removeProduct(name, quantity){
+  name = name.toLowerCase();
+  const index = findProductIndex(name);
+  if (index === -1){
+    console.log(`${name} not found`);
+    return;
+  }
+  if (inventory[index].quantity < quantity) {
+    console.log(
+      `Not enough ${name} available, remaining pieces: ${inventory[index].quantity}`,
+    );
+    return;
+  }
+  inventory[index].quantity -= quantity;
+  console.log(`Remaining ${name} pieces: ${inventory[index].quantity}`);
+  if (inventory[index].quantity === 0) {
+    inventory.splice(index, 1);
+  }
+}
 
+console.log(addProduct({ name: "FLOUR", quantity: 5 }));
+console.log(inventory);
+console.log(findProductIndex("flour"));
+console.log(removeProduct("FLOUR", 5));
+console.log(removeProduct("FLOUR", 10));
+*/
+//unique sorted union
+/*
+function uniteUnique (){
+  let res = [];
+  for (let i = 0; i < arguments.length; i++){
+    for (let j = 0; j < arguments[i].length; j++){
+      if (!res.includes(arguments[i][j])){
+        res.push(arguments[i][j]);
+      }
+  }
+}
+return res;
+}
+console.log(uniteUnique([1, 3, 2], [5, 2, 1, 4], [2, 1]));
+*/
+//password generator app
+/*
+function generatePassword(length) {
+  const charset =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
+    let password = "";
+    for (let i = 0; i < length; i++) {
+      password += charset.charAt(Math.floor(Math.random() * charset.length));
+    }
+    return password;
+  }
+let password = generatePassword(12);
+console.log(  `Generated password: ${password}`);
+*/
+//sum all nummbers algorithm
+/*
+function sumAll(arr) {
+  let sum = 0;
+  for (let i = Math.min(...arr); i <= Math.max(...arr); i++) {
+    sum += i;
+  }
+  return sum;   
+}
+console.log(sumAll([1, 4]));
+*/
+//DNA pair generator
+/*
+function pairElement(str) {
+  let pairs = [];
+  for (let i = 0; i < str.length; i++) {
+    switch (str[i]) {
+      case "A":
+        pairs.push(["A", "T"]);
+        break;
+      case "T":
+        pairs.push(["T", "A"]);
+        break;
+      case "C":
+        pairs.push(["C", "G"]);
+        break;
+      case "G":
+        pairs.push(["G", "C"]);
+        break;
+    }
+  }
+  return pairs;
+}
+console.log(pairElement("ATCGA"))
+*/
+// HTML entity converter
+/*
+function convertHTML(str) {
+  const htmlEntities = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&apos;",
+  };
+  for (const entity in htmlEntities) {
+    str = str.replace(new RegExp(entity, "g"), htmlEntities[entity]);
+  }
+  return str;
+}
+console.log(convertHTML("Dolce & Gabbana"));
+console.log(convertHTML("Schindler's List"));  
+*/
+// odd fibonacci sum calculator
+/*
+function sumFibs(num) {
+  let a = 0, b = 1, sum = 0;
+  while (b <= num) {
+    if (b % 2 !== 0) {
+      sum += b;
+    }
+    [a, b] = [b, a + b];
+  }
+  return sum;
+}
+console.log(sumFibs(4));
+*/
+//Element skipper
+/*
+function dropElements(arr, func) {
+  for (let i = 0; i < arr.length; i++) {
+    if (func(arr[i])) {
+      return arr.slice(i);
+    }
+  }
+  return [];
+}
+console.log(
+  dropElements([1, 2, 3], function (n) {
+    return n > 0;
+  }),
+);
+*/
+// playlist remix engine
+/*
+const playlists = [
+  [
+    {
+      trackId: "trk101",
+      artist: "Velvet Comet",
+      title: "Crimson Afterglow",
+      votes: 5,
+      bpm: 122,
+    },
+    {
+      trackId: "trk102",
+      artist: "Neon Harbor",
+      title: "Static Horizon",
+      votes: 2,
+      bpm: 108,
+    },
+    {
+      trackId: "trk103",
+      artist: "Lunar Arcade",
+      title: "Midnight Frequency",
+      votes: 4,
+      bpm: 128,
+    },
+  ],
+  [
+    {
+      trackId: "trk201",
+      artist: "Solar Echo",
+      title: "Glass Skyline",
+      votes: 3,
+      bpm: 115,
+    },
+    {
+      trackId: "trk202",
+      artist: "Velvet Comet",
+      title: "Satellite Hearts",
+      votes: 6,
+      bpm: 124,
+    },
+  ],
+];
+function flattenPlaylist(playlist) {
+  if (!Array.isArray(playlist)) {
+    return [];
+  }
+  return playlist.flat();
+}
+*/
+//data sanitizer sweep process
+function sanitizeLog(entry, disallowedCharacters){
+  let entryArr = "";
+  for (let i = 0; i<entry.length; i++){
+    if (!disallowedCharacters.includes(entry[i])){
+      entryArr += (entry[i])
+    }
+    else{
+      entryArr += ("#")
+    }
+  }
+  return entryArr
+}
+function cleanLogs(logs, disallowedCharacters){
+  let info = 0;
+  let sanitized = 0;
+  let entry = 0;
+  for (let log of logs){
+    entry += 1;
+    if (log.includes("$")){
+      return "Sanitizing stopped. Failure Reason: Fatal character occurred.";
+    }
+    if (log[0] === "/"){
+      info += 1;
+      continue;
+    }
+    else{
+      sanitizeLog(log, disallowedCharacters);
+      sanitized += 1;
+    }
+  }
+  return `Total Entry Count: ${entry}. Sanitized Entry Count: ${sanitized}. Informational Entry Count: ${info}. Finished sanitizing logs.`;
+}
+
+let logs_1 = [
+  "INFO: Server started on port 3000",
+  "DEBUG: user=admin token=abc123 connected",
+  "WARN: High memory usage detected at 87%",
+];
+
+let logs_2 = [
+  "FATAL: System overload detected, shutting down",
+  "DEBUG: token=def456$ refreshed for session",
+  "ERROR: Null pointer exception in module auth",
+];
+
+let logs_3 = [
+  "ERROR: Failed to connect to db, retry=3",
+  "DEBUG: api_key=XYZ789 used in request",
+  "/INFO: Cache cleared successfully",
+  "WARN: Disk usage at 92%, threshold=90%",
+  "/INFO: Disk usage stabilized",
+];
+console.log(cleanLogs(logs_1, ["a", "A", "c", "T"]));
 
