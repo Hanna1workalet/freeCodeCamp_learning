@@ -1655,7 +1655,6 @@ console.log(
 );
 */
 // playlist remix engine
-/*
 const playlists = [
   [
     {
@@ -1697,14 +1696,63 @@ const playlists = [
     },
   ],
 ];
-function flattenPlaylist(playlist) {
+function flattenPlaylists(playlist) {
   if (!Array.isArray(playlist)) {
     return [];
+  } 
+  for (let i=0; i<playlist.length; i++){
+    for (let j = 0; j<playlist[i].length; j++){
+      playlist[i][j].source = [i , j];
+    }
   }
   return playlist.flat();
 }
-*/
+function scoreTracks(playlist){
+  for (const i of playlist){
+    i.score = i.votes * 10 - Math.abs(i.bpm - 120)
+  }
+  return playlist
+}
+function dedupeTracks(playlist){
+  let deduped = []
+  let ids = [];
+  for (let i = 0; i < playlist.length; i++){
+    if (ids.includes(playlist[i].trackId)){
+      continue;
+    }
+    else{
+      deduped.push(playlist[i]);
+      ids.push(playlist[i].trackId);
+    }
+  }
+  return deduped;
+}
+function enforceArtistQuota(playlist, maxPerArtist) {
+  let count = {};
+  let result = [];
+  for (const track of playlist) {
+    count[track.artist] = (count[track.artist] || 0) + 1;
+    
+    if (count[track.artist] <= maxPerArtist){
+      result.push(track)
+    }
+  }
+  return result;
+}
+function buildSchedule(tracks){
+  let result = [];
+  for (let i = 0; i<tracks.length; i++){
+    result.push({slot:i+1, trackId: tracks[i].trackId});
+  }
+  return result;
+}
+function remixPlaylist(playlists, maxPerArtist){
+  return buildSchedule(enforceArtistQuota(dedupeTracks(flattenPlaylists(playlists)), maxPerArtist));
+}
+
+
 //data sanitizer sweep process
+/*
 function sanitizeLog(entry, disallowedCharacters){
   let entryArr = "";
   for (let i = 0; i<entry.length; i++){
@@ -1758,4 +1806,5 @@ let logs_3 = [
   "/INFO: Disk usage stabilized",
 ];
 console.log(cleanLogs(logs_1, ["a", "A", "c", "T"]));
+*/
 
