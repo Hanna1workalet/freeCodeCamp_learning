@@ -1655,6 +1655,7 @@ console.log(
 );
 */
 // playlist remix engine
+/*
 const playlists = [
   [
     {
@@ -1749,7 +1750,7 @@ function buildSchedule(tracks){
 function remixPlaylist(playlists, maxPerArtist){
   return buildSchedule(enforceArtistQuota(dedupeTracks(flattenPlaylists(playlists)), maxPerArtist));
 }
-
+*/
 
 //data sanitizer sweep process
 /*
@@ -1807,4 +1808,36 @@ let logs_3 = [
 ];
 console.log(cleanLogs(logs_1, ["a", "A", "c", "T"]));
 */
+// book Organizer
+const books = [
+  {
+    title: "The Stranger",
+    authorName: "Albert Camus",
+    releaseYear: 1967,
+  },
+  {
+    title: "Artemis",
+    authorName: "Andy Weir",
+    releaseYear: 2017,
+  },
+  {
+    title: "The midnight library",
+    authorName: "Matt Haig",
+    releaseYear: 2021,
+  },
+];
+function sortByYear(book1, book2) {
+  if (book1.releaseYear < book2.releaseYear) {
+    return -1;
+  } else if (book1.releaseYear > book2.releaseYear) {
+    return 1;
+  } else if (book1.releaseYear === book2.releaseYear) {
+    return 0;
+  }
+}
+let filteredBooks = books.filter((book) => book.releaseYear <= 2020);
+filteredBooks.sort( sortByYear);
+console.log(sortByYear(books[0], books[1]));
+console.log(filteredBooks)
+
 
